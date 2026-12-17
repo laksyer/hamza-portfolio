@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --fg: #f6f7fb;
+  --soft: #acb3c2;
+  --line: #ffffff22;
+  --blue: #629aff;
+  --glow: #225bb94d;
+  --bar: 82px;
+  font-family: 'Manrope Variable', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  scroll-padding-top: var(--bar);
+  scroll-behavior: smooth;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f8faff;
+  --fg: #111724;
+  --soft: #4c586f;
+  --line: #15204030;
+  --blue: #235dcc;
+  --glow: #6b9fff45;
+}
+button, summary { cursor: pointer }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px }
+.wrap { width: min(86%, 1260px); margin-inline: auto }
+.site-head {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+}
+.skip { position: absolute; top: -100px; background: var(--bg); padding: 12px }
+.skip:focus { top: 10px }
+.bar, nav, .controls, .controls button, .btn, .actions, .socials, .socials > *, .scroll, .eyebrow {
+  display: flex;
+  align-items: center;
+}
+.bar { height: var(--bar); justify-content: space-between; gap: 20px }
+.logo { font-size: 33px; letter-spacing: -.06em; font-weight: 850 }
+.logo span, .pitch h1 span { color: #407fff }
+nav { gap: clamp(18px,2.4vw,40px); font-size: 14px; font-weight: 600; color: var(--soft) }
+nav a { position: relative; padding-block: 10px; transition: color .2s }
+nav a::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 2px;
+  background: var(--blue); transform: scaleX(0); transition: transform .25s;
+}
+nav a[aria-current], nav a:hover { color: var(--fg) }
+nav a[aria-current]::after { transform: scaleX(1) }
+.controls { gap: 16px }
+.controls button { font-size: 13px; font-weight: 700; gap: 7px; min-height: 42px; justify-content:center }
+.controls button:nth-child(2) { border-left: 1px solid var(--line); padding-left: 16px; min-height: 20px }
+.controls button:nth-child(2) svg { width: 20px }
+.controls #menu-toggle { display: none }
+.btn {
+  justify-content: center; gap: 13px; height: 54px; padding-inline: 25px;
+  border-radius: 8px; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent);
+  font-weight: 700; font-size: 15px; transition: background .25s, transform .25s, border-color .25s;
+}
+.btn svg { width: 18px }
+.btn.cv { height: 42px; font-size: 13px; gap: 9px; padding-inline: 16px }
+.btn.primary { background: #2865ed; color: white; border-color: #477fff }
+.btn:hover { transform: translateY(-2px); border-color: var(--blue) }
+.btn.primary:hover { background: #174dcc }
+.controls button:hover, .socials a:hover, .scroll:hover { color: var(--blue) }
+#home {
+  position: relative;
+  overflow: clip;
+  background: radial-gradient(ellipse 42% 80% at 74% 47%,var(--glow), transparent);
+}
+#home::before {
+  content:''; position:absolute; inset:0;
+  background-image: linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size: 56px 56px;
+  opacity:.44;
+  mask-image: radial-gradient(ellipse 43% 75% at 76% 44%, black 25%, transparent);
+}
+.hero {
+  min-height: calc(100svh - var(--bar) - 1px);
+  position: relative; display: grid; grid-template-columns: 55% 45%; align-items: center;
+  padding-block: 74px 110px;
+}
+.eyebrow, .scroll, .stack, .job time {
+  font: 600 13px/1.5 Consolas, monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--blue);
+}
+.eyebrow { gap: 14px }
+.eyebrow::before { content:''; width: 39px; height: 2px; background: var(--blue) }
+.pitch h1 { font-weight: 800; font-size: clamp(76px,min(8.7vw,14svh),136px); letter-spacing: -.06em; line-height: .99; margin: 24px 0 28px -.05em }
+.intro { max-width: 475px; width: 94%; font-size: clamp(17px,1.36vw,20px); line-height: 1.7; color: var(--soft) }
+.actions { gap: 14px; margin-top: 34px }
+.socials { margin-top: 32px; gap: 25px; flex-wrap: wrap; font-size: 14px; color: var(--soft); font-weight: 600 }
+.socials > * { gap: 9px; overflow-wrap: anywhere }
+.scroll { position: absolute; bottom: 32px; gap: 10px; color: var(--soft); font-size: 11px; font-weight: 400 }
+.stage { display:grid; place-items:center; position: relative; margin-top: 38px }
+.stage .lanyard { width:min(26vw, 41svh, 360px); color:#191829 }
+.stage .holder { box-shadow: inset 0 0 0 2px #9998b263, inset 0 0 0 4px #ffffff85, 0 30px 60px #02071850 }
+.annotation { position:absolute; top: 103%; left: 65%; display:flex; gap:8px; align-items:end; white-space:nowrap; color:var(--soft); font:italic 20px 'Segoe Print', cursive; transform:rotate(-7deg); pointer-events:none }
+.annotation svg { margin-bottom:10px }
+@media(max-width:1160px) {
+  .wrap { width:90% }
+  .controls #menu-toggle { display:flex }
+  nav { display:none; position:absolute; top:100%; inset-inline:0; padding:16px 5% 26px; background:var(--bg); border-block:1px solid var(--line) }
+  nav.opened { display:flex; flex-direction:column; align-items:start; gap:4px; animation: appear .2s }
+  .stage .lanyard { width:min(31vw, 42svh) }
+  .annotation { left:55% }
+}
+@keyframes appear { from {opacity:0; transform:translateY(-8px)} }
+@media(max-width:800px) {
+  :root { --bar:68px }
+  .hero { display:block; padding:58px 0 0 }
+  .pitch h1 { font-size:clamp(68px,16vw,96px) }
+  .stage { overflow:clip; mask-image:linear-gradient(transparent,black 40px); padding:115px 0 105px; margin:35px -5vw 0; background:radial-gradient(ellipse closest-side,var(--glow),transparent) }
+  .stage .lanyard { width:min(68vw,315px) }
+  .annotation { top: auto; bottom:28px; left:50% }
+  .scroll { display:none }
+  .controls { gap:12px }
+  .controls button:nth-child(2) { padding-left:0; border:0 }
+  .controls .cv { padding:0 10px; font-size:12px; height:38px }
+  .controls .cv svg { display:none }
+  .btn { font-size:14px; padding:0 15px; gap:8px }
+  .actions { gap:10px; flex-wrap:wrap }
+  .eyebrow { font-size:11px }
+  #home::before { mask-image:linear-gradient(transparent,#000) }
+  #home { background:none }
+  .intro { width:100% }
+}
+@media(max-width:420px) {
+  .controls button:first-child svg { display:none }
+  .bar { gap:4px }
+  .actions .btn { padding:0 10px; font-size:13px }
+  .annotation { left:42% }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root { scroll-behavior:auto }
+  *, *::before, *::after { transition:none!important; animation:none!important }
+}

@@ -1,0 +1,44 @@
+.block-section { padding-block:clamp(64px,8vw,130px); border-top:1px solid var(--line); color:var(--soft); line-height:1.8 }
+.split { display:grid; grid-template-columns: 38% 1fr; gap:5% }
+.block-section h2, .block-section h3 { color:var(--fg); font-weight:750; letter-spacing:-.05em; line-height:1.15 }
+.block-section h2 { font-size:clamp(36px,4vw,65px); margin-bottom:48px }
+.block-section h2::after { content:'.'; color:var(--blue) }
+.block-section h3 { font-size:clamp(24px,2vw,34px); margin-bottom:10px }
+.story, #contact p { font-size:clamp(18px,1.55vw,24px); max-width: 65ch }
+.story p:first-child { color:var(--fg); margin-bottom:24px }
+.group-row, .projects details { border-top:1px solid var(--line); padding-block:22px }
+summary { display:flex; justify-content:space-between; align-items:center; color:var(--fg); font-weight:650; font-size:20px }
+summary::-webkit-details-marker { display:none }
+summary svg, .group-row li svg { transition:transform .25s; color:var(--blue); flex:none }
+details[open] summary svg { transform:rotate(45deg) }
+.group-row ul { display:flex; flex-wrap:wrap; gap:15px 35px; margin-top:20px }
+.group-row li { display:flex; align-items:center; gap:10px }
+.group-row li:hover svg { transform:translateY(-3px) rotate(-9deg) scale(1.2) }
+.job { position:relative; border-left:1px solid var(--line); padding-left:30px }
+.job::before { content:''; position:absolute; left:-6px; top:9px; width:11px; height:11px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 6px var(--glow) }
+.job h3 { margin-top:14px }
+.job ul { list-style:disc; padding-left:1em; margin-top:22px }
+.projects { display:grid; grid-template-columns:repeat(3,1fr); gap:28px }
+.art {
+  position:relative; display:grid; place-items:center; overflow:hidden; width:100%; aspect-ratio:1.45; object-fit:cover;
+  background:repeating-linear-gradient(120deg,#fff1 0 1px,transparent 1px 12px), #242c45;
+  color:white; border-radius:8px;
+}
+.projects article:nth-child(2) .art { background:radial-gradient(ellipse at bottom left,#3a80ca,transparent),#10223e }
+.projects article:nth-child(3) .art { background:repeating-radial-gradient(circle at top right,#fff1 0 2px,transparent 3px 18px),#463164 }
+.art strong { font-size:clamp(25px,2.6vw,48px); letter-spacing:-.06em; transition:transform .4s }
+.art small { position:absolute; bottom:10px; left:12px; font:12px monospace }
+.projects article:is(:hover,:focus-within) strong { transform:scale(1.08) }
+.projects .stack { margin:24px 0 12px; font-size:12px }
+.projects details { margin-top:20px }
+.projects summary { font-size:16px }
+.projects details p { margin-block:14px }
+#contact { background:radial-gradient(ellipse at bottom left,var(--glow),transparent 65%) }
+#contact .socials { margin-bottom:48px }
+#contact a { color:var(--fg) }
+@media(max-width:900px) {
+  .projects, .split { grid-template-columns:1fr; gap:0 }
+  .projects { gap:40px }
+  .block-section h2 { margin-bottom:32px }
+  .art strong { font-size:7vw }
+}

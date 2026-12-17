@@ -1,0 +1,88 @@
+:root {
+  --bg:#121619;
+  --fg:#f3f0e7;
+  --soft:#b0bdc5;
+  --blue:#8eb6da;
+  --glow:#476c883d;
+}
+:root[data-theme=light] {
+  --bg:#f4f2eb;
+  --fg:#20282d;
+  --soft:#485864;
+  --blue:#365e88;
+  --glow:#749bbe47;
+}
+.logo span, .pitch h1 span { color:var(--blue) }
+.pitch h1 {
+  text-transform:uppercase;
+  font-size:clamp(66px,min(8.25vw,13svh),123px);
+  font-weight:850;
+  letter-spacing:-.045em;
+  line-height:.95;
+}
+.btn { border-radius:4px }
+.btn.primary { background:#a9c5dd; color:#152333; border-color:#b8cee0 }
+.btn.primary:hover { background:#cbddeb }
+.stage::before, .stage::after {
+  content:'+'; position:absolute; font:22px monospace; color:var(--blue); opacity:.65;
+}
+.stage::before { top:0; left:4% }
+.stage::after { bottom:0; right:4% }
+#workshop {
+  border-top:1px solid var(--line);
+  padding:clamp(24px,4vh,54px) 0;
+  background:linear-gradient(110deg,var(--glow),transparent 65%);
+}
+.shop-heading, .dialog-bar, .shop-heading a, .dialog-bar button, .bay-controls button {
+  display:flex; align-items:center; gap:10px
+}
+.shop-heading, .dialog-bar { justify-content:space-between; flex-wrap:wrap }
+.shop-heading h2 { font-size:clamp(29px,3vw,48px); font-weight:800; letter-spacing:-.05em; line-height:1.12 }
+.shop-heading a, .dialog-bar button { font-size:14px; font-weight:700; min-height:40px }
+.shop-heading a:hover, .dialog-bar button:hover { color:var(--blue) }
+#workshop [role=status] { margin:10px 0 18px; color:var(--soft); font-size:15px }
+.warehouse-scroll {
+  scroll-margin-block:12px;
+  overflow-x:auto;
+  max-width:min(100%,max(760px,calc((100svh - 320px)*1.72)));
+  margin:auto; border:1px solid var(--line); scrollbar-color:var(--blue) var(--bg);
+}
+.warehouse { min-width:720px; aspect-ratio:18.6/10.8 }
+.warehouse canvas { display:block; width:100%; height:100% }
+.bay-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:18px }
+.bay-controls button {
+  font-size:14px; font-weight:650; border:1px solid var(--line); min-height:44px; padding:8px 14px;
+  background:var(--bg); transition:border-color .2s
+}
+.bay-controls button:hover { border-color:var(--blue) }
+.bay-controls button:disabled { opacity:.6; cursor:wait }
+.bay-controls i { width:11px; height:11px; box-shadow:inset 0 0 0 1px #ffffff38 }
+body:has(dialog[open]) { overflow:hidden }
+#workshop dialog {
+  margin:auto; background:var(--bg); color:var(--fg); width:min(1020px,94vw);
+  max-height:82svh; border:1px solid var(--line); overscroll-behavior:contain;
+}
+#workshop dialog::backdrop { background:#081018b8; backdrop-filter:blur(4px) }
+.dialog-bar { background:var(--bg); position:sticky; top:0; padding:10px 5%; z-index:2; border-bottom:1px solid var(--line) }
+.dialog-bar button:last-child { min-width:40px; justify-content:center }
+#workshop .block-section { padding:40px 0; border:none }
+#workshop .wrap .wrap { width:90% }
+#workshop .split { display:block }
+#workshop h2:not(#workshop-title) { font-size:clamp(30px,4vw,48px); margin-bottom:24px }
+.steps { list-style:decimal-leading-zero; margin-left:2em }
+.steps li { border-bottom:1px solid var(--line); padding:12px }
+.steps li::marker { color:var(--blue); font-family:monospace }
+@media(max-width:1250px) {
+  .controls #menu-toggle { display:flex }
+  nav { display:none; position:absolute; top:100%; inset-inline:0; padding:16px 5% 26px; background:var(--bg); border-block:1px solid var(--line) }
+  nav.opened { display:flex; flex-direction:column; align-items:start; gap:4px; animation:appear .2s }
+}
+@media(max-width:800px) {
+  .pitch h1 { font-size:clamp(53px,13.8vw,99px) }
+  .bay-controls { display:grid; grid-template-columns:1fr 1fr }
+  .bay-controls button { font-size:13px; padding:6px 8px }
+  .warehouse-scroll { margin-inline:-5vw; max-width:100vw }
+  .warehouse { min-width:660px }
+  .stage::before { top:22% }
+  .stage::after { bottom:18% }
+}
