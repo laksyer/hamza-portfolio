@@ -6,6 +6,8 @@ import { Hero } from './sections/Hero'
 import { Portfolio } from './sections/Portfolio'
 import './App.css'
 import './styles/workshop.css'
+import './styles/identity.css'
+import './styles/hero.css'
 
 export default function App() {
   const preferences = usePreferences()

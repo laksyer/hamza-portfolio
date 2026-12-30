@@ -2,7 +2,7 @@ import * as T from 'three'
 import { texture, type Tools } from './models'
 
 export function warehouse(scene: T.Scene, { box, panel }: Tools, light: boolean) {
-  const concrete = light ? '#c5cbd0' : '#485560'
+  const concrete = light ? '#c5cbd0' : '#424e57'
   const metal = light ? '#929fa8' : '#35404c'
   const deck = texture(1536,1024,c => {
     c.fillStyle = concrete
@@ -58,15 +58,15 @@ export function warehouse(scene: T.Scene, { box, panel }: Tools, light: boolean)
     }
   }
   scene.add(new T.HemisphereLight(0xe4f1ff,0xb7bac7,light ? 2.15 : 1.65))
-  const sun = new T.DirectionalLight(0xfff3dd,2.05)
+  const sun = new T.DirectionalLight(0xfff8ef,2.22)
   sun.position.set(-4,10,5)
   sun.castShadow = true
   Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-10,near:.1,far:35})
   sun.shadow.mapSize.set(1024,1024)
   sun.shadow.normalBias = .018
-  sun.shadow.radius = 3
+  sun.shadow.radius = 2.2
   scene.add(sun)
-  const rim = new T.DirectionalLight(0x94c6ff,1.5)
+  const rim = new T.DirectionalLight(0xc1def1,1.65)
   rim.position.set(1,5,-6)
   scene.add(rim)
   return sun

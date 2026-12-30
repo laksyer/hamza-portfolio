@@ -1,0 +1,57 @@
+.academic-section { position: relative; isolation: isolate }
+.academic-section::before { content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 85% 20%, color-mix(in srgb, var(--blue) 5%, transparent), transparent 55%) }
+.academic-layout { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.5fr); gap: clamp(30px, 6vw, 90px); align-items: start }
+.academic-section .journey-eyebrow, .method-section .journey-eyebrow { display: flex; align-items: center; gap: 12px; color: var(--blue); font-size: 10px; font-weight: 650; line-height: 1.6; letter-spacing: .15em; margin: 0 0 16px }
+.journey-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; flex: none }
+.academic-section .academic-intro h2 { margin: 0 0 22px }
+.academic-statement { font-size: clamp(17px, 1.7vw, 22px); line-height: 1.6; max-width: 22ch; text-wrap: balance }
+.academic-mark { color: var(--blue); opacity: .6; margin-top: 28px }
+.academic-timeline { position: relative; list-style: none; padding: 0; margin: 0; min-width: 0 }
+.academic-track { position: absolute; inset-block: 21px 35px; inset-inline-start: 18px; width: 1px; background: var(--line); pointer-events: none }
+.academic-track > span { display: block; height: 100%; width: 100%; background: var(--blue); transform-origin: top }
+.academic-stop { position: relative; padding-inline-start: 57px }
+.academic-stop + .academic-stop { margin-top: 16px }
+.academic-point { position: absolute; inset-inline-start: 0; top: 19px; display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); font-size: 11px; font-weight: 600; color: var(--soft); font-variant-numeric: tabular-nums }
+.is-current .academic-point { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 55%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 5%, transparent) }
+.academic-card { border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--fg) 2%, var(--bg)); transition: border-color .25s, box-shadow .25s }
+.academic-card:hover { border-color: color-mix(in srgb, var(--blue) 48%, transparent); box-shadow: 0 8px 30px #00000008 }
+.is-current .academic-card { border-color: color-mix(in srgb, var(--blue) 38%, transparent); background: linear-gradient(125deg, color-mix(in srgb, var(--blue) 8%, var(--bg)), var(--bg)) }
+.academic-card > summary { display: block; position: relative; cursor: pointer; padding: 22px 25px; list-style: none; border-radius: inherit; font-weight: inherit }
+.academic-card > summary::-webkit-details-marker { display: none }
+.academic-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; font-size: 11px; line-height: 1.5; letter-spacing: .025em }
+.academic-years { color: var(--blue); font-variant-numeric: tabular-nums; font-weight: 650 }
+.academic-status { display: inline-flex; align-items: center; gap: 7px; border-radius: 30px; padding: 4px 10px; color: var(--blue); background: color-mix(in srgb, var(--blue) 9%, transparent); font-size: 10px; font-weight: 650 }
+.academic-status i { display: block; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); animation: academic-glow 4s ease-in-out infinite }
+@keyframes academic-glow { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--blue) 10%, transparent) } }
+.academic-heading { display: flex; align-items: start; gap: 18px }
+.academic-degree { color: var(--fg); font-size: clamp(17px, 1.65vw, 23px); font-weight: 650; letter-spacing: -.035em; line-height: 1.4; text-wrap: pretty }
+.academic-heading .academic-chevron { flex: none; margin: 6px 0 0 auto; color: var(--soft); transition: transform .25s }
+.academic-card[open] .academic-chevron { transform: rotate(180deg) }
+.academic-school { display: flex; align-items: center; gap: 11px; margin-top: 16px; font-size: 12px; line-height: 1.5 }
+.academic-logo { display: grid; place-items: center; width: 44px; height: 40px; padding: 4px; border-radius: 5px; background: #fff; flex: none; box-shadow: 0 1px 4px #0000000d }
+.academic-logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain }
+.academic-details { margin: 0 25px; padding: 15px 0 20px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; animation: academic-open .25s ease }
+.academic-details .academic-detail-label { color: var(--blue); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 5px }
+.academic-details .academic-cv-title { margin-top: 13px; font-size: 11px; opacity: .85 }
+@keyframes academic-open { from { opacity: 0; transform: translateY(-3px) } to { opacity: 1; transform: translateY(0) } }
+#workshop .academic-layout { grid-template-columns: minmax(0, .65fr) minmax(0, 1.5fr); gap: 28px }
+@media (max-width: 850px) {
+  .academic-layout, #workshop .academic-layout { grid-template-columns: 1fr; gap: 32px }
+  .academic-mark { display: none }
+  .academic-statement { max-width: 40ch; font-size: 17px }
+  .academic-section .academic-intro h2 { margin-bottom: 14px }
+}
+@media (max-width: 480px) {
+  .academic-stop { padding-inline-start: 39px }
+  .academic-point { width: 28px; height: 28px; top: 18px; font-size: 9px }
+  .academic-track { inset-inline-start: 13px }
+  .academic-card > summary { padding: 18px 16px }
+  .academic-heading { gap: 10px }
+  .academic-degree { font-size: 16px }
+  .academic-meta { gap: 7px 10px; font-size: 10px }
+  .academic-details { margin-inline: 16px; font-size: 12px }
+  .academic-school { font-size: 11px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academic-section *, .academic-section *::before { animation: none !important; transition: none !important }
+}

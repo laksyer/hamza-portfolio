@@ -1,30 +1,45 @@
+import { skillsCopy } from '../data/skills.ts'
+import { profile } from '../data/profile.ts'
+
 export type Language = 'en' | 'fr'
 export const copy = {
   en: {
     nav: { home: 'Home', workshop: 'Workshop', about: 'About', skills: 'Skills', experience: 'Experience', projects: 'Projects', contact: 'Contact' },
-    role: 'Full-Stack Developer',
-    intro: 'I build fast, accessible websites and full-stack applications, from the first interface to the final API.',
-    work: 'Explore My Work', talk: 'Contact Me', cv: 'Download CV', drag: 'Drag me',
+    role: 'Web Development • SEO • Automation',
+    title: 'Web Development, SEO & Automation',
+    badge: 'Build. Optimize. Automate.', swing: `Swing ${profile.name}’s badge`,
+    services: ['Web Development', 'SEO', 'Automation'],
+    description: `Explore ${profile.name}’s work in web development and technical SEO, from e-commerce to multilingual sites, and his interest in workflow automation.`,
+    intro: 'I build modern websites, improve their visibility in search engines, and explore automation solutions that simplify everyday workflows.',
+    work: 'View projects', talk: 'Get in touch', cv: 'Download CV', drag: 'Drag the badge',
     scroll: 'Scroll to explore', menu: 'Menu', theme: 'Switch theme', skip: 'Skip to content',
-    about: 'About me', skills: 'Technical skills', projects: 'Featured projects', education: 'Education',
-    bio: 'I work across the stack, building interfaces in React and connecting them to Laravel APIs and MySQL databases. For online stores, I think through the whole journey, from browsing a catalog to managing orders.',
-    more: 'I also build and maintain WordPress sites. I enjoy tracing slow pages back to their source, improving technical SEO and learning new tools by solving real problems.',
-    details: 'Project details', placeholder: 'Screenshot pending', live: 'Live site', missing: 'Not provided',
-    invitation: 'Have a project in mind or a role to discuss? I’d love to hear about it.',
-    top: 'Back to top', email: 'Email', social: 'Contact links pending', portrait: 'Pixel art avatar of a developer'
+    about: 'About me', skills: skillsCopy.en.title, projects: 'Featured projects', education: 'Education',
+    bio: 'I build full-stack applications with React and Laravel, from product catalogs to order management. I also work on WordPress sites where editors need to publish content in several languages.',
+    more: 'When a page loads slowly or is hard to find in search, I look at page speed, indexing and the content itself. I’m also exploring how AI and workflow automation could simplify repetitive tasks like checking pages before publication.',
+    all: 'All', web: 'Web Development', automation: 'Automation', tools: 'Tools & environment',
+    exploring: 'Exploring', contribution: 'My contribution', challenge: 'Challenge', solution: 'Solution', results: 'Verified results',
+    details: 'Project details', placeholder: 'Screenshot pending', live: 'Live Demo', source: 'Source Code',
+    invitation: "Have a project in mind? Let's talk about web development, SEO or automation.",
+    top: 'Back to top', copyEmail: 'Copy email address', copied: 'Email copied', copyFailed: 'Select the email address to copy it manually.', portrait: `Portrait of ${profile.name}`
   },
   fr: {
     nav: { home: 'Accueil', workshop: 'Atelier', about: 'À propos', skills: 'Compétences', experience: 'Expérience', projects: 'Projets', contact: 'Contact' },
-    role: 'Développeur Full-Stack',
-    intro: 'Je crée des sites rapides et accessibles et des applications web, de l’interface utilisateur à l’API.',
-    work: 'Explorer mon travail', talk: 'Me contacter', cv: 'Télécharger le CV', drag: 'Glissez-moi',
+    role: 'Développement Web • SEO • Automatisation',
+    title: 'Développement Web, SEO & Automatisation',
+    badge: 'Créer. Optimiser. Automatiser.', swing: `Faire bouger le badge de ${profile.name}`,
+    services: ['Développement web', 'SEO', 'Automatisation'],
+    description: `Découvrez les projets web et SEO de ${profile.name}, du e-commerce aux sites multilingues, et son exploration de l’automatisation des tâches.`,
+    intro: "Je développe des sites web modernes, j'améliore leur visibilité sur les moteurs de recherche et j'explore des solutions d'automatisation pour simplifier les tâches quotidiennes.",
+    work: 'Voir mes projets', talk: 'Me contacter', cv: 'Télécharger le CV', drag: 'Glissez le badge',
     scroll: 'Défiler pour explorer', menu: 'Menu', theme: 'Changer de thème', skip: 'Aller au contenu',
-    about: 'À propos de moi', skills: 'Compétences techniques', projects: 'Projets à la une', education: 'Formation',
-    bio: 'Je développe des interfaces React connectées à des API Laravel et à des bases de données MySQL. Pour les boutiques en ligne, je travaille sur tout le parcours, de la consultation du catalogue à la gestion des commandes.',
-    more: 'Je crée et maintiens également des sites WordPress. J’aime identifier les causes des lenteurs, améliorer le référencement technique et découvrir de nouveaux outils en résolvant des problèmes concrets.',
-    details: 'Détails du projet', placeholder: 'Capture à venir', live: 'Site web', missing: 'Non renseigné',
-    invitation: 'Un projet en tête ou un poste à pourvoir ? Parlons-en.',
-    top: 'Retour en haut', email: 'E-mail', social: 'Coordonnées à venir', portrait: 'Avatar pixel art d’un développeur'
+    about: 'À propos de moi', skills: skillsCopy.fr.title, projects: 'Projets à la une', education: 'Formation',
+    bio: 'Je développe des applications full-stack avec React et Laravel, du catalogue de produits à la gestion des commandes. Je travaille aussi sur des sites WordPress où les équipes publient dans plusieurs langues.',
+    more: 'Quand une page est lente ou difficile à trouver, j’examine son temps de chargement, son indexation et son contenu. J’explore aussi le potentiel de l’IA et de l’automatisation pour simplifier des tâches répétitives comme la vérification des pages avant publication.',
+    all: 'Tous', web: 'Développement Web', automation: 'Automatisation', tools: 'Outils et environnement',
+    exploring: 'En exploration', contribution: 'Ma contribution', challenge: 'Défi', solution: 'Solution', results: 'Résultats vérifiés',
+    details: 'Détails du projet', placeholder: 'Capture à venir', live: 'Démo en ligne', source: 'Code source',
+    invitation: 'Un projet en tête ? Parlons développement web, SEO ou automatisation.',
+    top: 'Retour en haut', copyEmail: 'Copier l’adresse e-mail', copied: 'Adresse copiée', copyFailed: 'Sélectionnez l’adresse pour la copier manuellement.', portrait: `Portrait de ${profile.name}`
   }
 }
 export type SectionId = keyof typeof copy.en.nav

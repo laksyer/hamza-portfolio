@@ -15,13 +15,11 @@ function phase(time: number, start: number, end: number) {
   return u*u*(3-2*u)
 }
 
-export function createScene(host: HTMLElement, lang: Language, light: boolean,
+export function createScene(host: HTMLElement, canvas: HTMLCanvasElement, context: WebGL2RenderingContext,
+  lang: Language, light: boolean,
   select: (index: number) => void, fallback: () => void): Crane {
-  const canvas = document.createElement('canvas')
-  const context = canvas.getContext('webgl2', {antialias:true, alpha:false})
-  if (!context) throw new Error('WebGL2 unavailable')
   const renderer = new T.WebGLRenderer({ canvas, context })
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5))
+  renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth < 768 ? 1.25 : 1.5))
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   const scene = new T.Scene()
@@ -82,6 +80,7 @@ export function createScene(host: HTMLElement, lang: Language, light: boolean,
   renderer.setSize(host.clientWidth,host.clientHeight,false)
   pose(0,0)
   function resize() {
+    if (canvas.width === Math.floor(host.clientWidth * renderer.getPixelRatio()) && canvas.height === Math.floor(host.clientHeight * renderer.getPixelRatio())) return
     renderer.setSize(host.clientWidth,host.clientHeight,false)
     renderer.render(scene,camera)
   }
@@ -115,7 +114,7 @@ export function createScene(host: HTMLElement, lang: Language, light: boolean,
       finish = resolve
       function tick(now: number) {
         if(disposed) return
-        const progress = duration ? Math.min(1,(now-start)/duration) : 1
+        const progress = duration && !motion.matches ? Math.min(1,(now-start)/duration) : 1
         const t = reverse ? 1-progress : progress
         if(overflow>0) {
           const center = phase(t,.4,.95)

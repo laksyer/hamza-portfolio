@@ -10,7 +10,7 @@ export function toolkit() {
   function box(parent: T.Object3D, color: string, w: number, h: number, d: number,
     x = 0, y = 0, z = 0) {
     if (!paints.has(color)) paints.set(color, new T.MeshStandardMaterial({
-      color, roughness: .57, metalness: .28
+      color, roughness: .46, metalness: .38
     }))
     const m = new T.Mesh(cube, paints.get(color)!)
     m.scale.set(w, h, d)
@@ -63,10 +63,10 @@ function door(color: string, title: string, right: boolean, number: number) {
   return texture(512,448,c => {
     c.translate(right ? -512 : 0,0)
     corrugation(c,color,1024,448)
-    c.fillStyle = '#091725db'
+    c.fillStyle = '#0d1c26f5'
     c.fillRect(91,143,842,163)
-    c.fillStyle = '#fff9eb'
-    c.font = '900 106px Arial'
+    c.fillStyle = '#f5fbff'
+    c.font = 'bold 110px Arial'
     c.textAlign = 'center'
     c.fillText(title.toUpperCase(),512,262,800)
     c.font = 'bold 34px monospace'

@@ -1,0 +1,78 @@
+noscript .wrap { display:block; padding-block:40px; line-height:1.7 }
+noscript :is(h1,h2,h3) { font-weight:750; font-size:1.2em; margin-block:1em .4em }
+noscript a { color:var(--blue); text-decoration:underline }
+.block-section h2 { text-wrap:balance; margin-bottom:clamp(26px,3.5vw,54px) }
+.story p:first-child { font-weight:550 }
+.sequence, .pillar small, .signature span {
+  font:600 13px/1.5 Consolas,monospace; color:var(--blue); letter-spacing:.065em
+}
+.pillar { border-top:1px solid var(--line); padding:0 0 14px }
+.pillar summary { gap:18px; padding:18px 0 6px; font-size:clamp(20px,1.9vw,28px); letter-spacing:-.035em }
+.pillar summary:hover, .filters button:hover, .projects summary:hover { color:var(--blue) }
+.pillar small { font-weight:400; letter-spacing:.01em; border-bottom:1px dotted }
+.pillar[open] .expand, .pillar:not([open]) .collapse-icon { display:none }
+.skill-list, .skill-list ul, .skill-list li { display:flex; align-items:center }
+.skill-list { padding:12px 0 12px 36px; gap:15px }
+.skill-list h3 { font-size:16px; flex:0 0 21%; margin:0; letter-spacing:-.02em }
+.skill-list ul { flex-wrap:wrap; gap:20px 30px }
+.skill-list li { gap:10px; font-size:15px; font-weight:550; line-height:1.55 }
+.skill-list svg { flex:none; color:var(--blue); transition:transform .25s }
+.skill-list li:hover svg { transform:rotate(-8deg) translateY(-3px) scale(1.12) }
+.job time { display:inline-block; padding-bottom:8px }
+.job p { font-size:19px; font-weight:600; color:var(--blue) }
+.job li { padding:5px 0 5px 4px }
+.job li::marker { color:var(--blue) }
+.filters { display:flex; flex-wrap:wrap; gap:8px 24px; margin-bottom:28px; border-bottom:1px solid var(--line) }
+.filters button { min-height:46px; font-weight:650; border-bottom:2px solid transparent }
+.filters button[aria-pressed=true] { color:var(--fg); border-color:var(--blue) }
+.projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2vw,34px) }
+.projects article { display:flex; flex-direction:column; align-items:stretch }
+.art {
+  position:relative; display:grid; place-items:center; overflow:hidden; width:100%; aspect-ratio:1.55;
+  object-fit:cover; background:#273e50; color:#eff8ff; margin-bottom:24px; isolation:isolate;
+}
+.art::before {
+  content:''; position:absolute; inset:-30%; background:repeating-linear-gradient(120deg,#b2dfff25 0 1px,transparent 1px 14px);
+  z-index:-1; transition:transform .5s;
+}
+.projects article:nth-child(2) .art { background:#254c66 }
+.projects article:nth-child(2) .art::before { background:repeating-radial-gradient(circle at bottom left,#acd9f733 0 1px,transparent 1px 14px) }
+.projects article:nth-child(3) .art { background:#22313b }
+.projects article:nth-child(3) .art::before { background:repeating-linear-gradient(75deg,#c4d7e322 0 3px,transparent 3px 19px) }
+.art strong { font-size:clamp(22px,2.5vw,42px); letter-spacing:-.055em }
+.art small { position:absolute; bottom:12px; left:14px; font:12px monospace }
+.projects article:is(:hover,:focus-within) .art::before { transform:translateX(7%) scale(1.1) }
+.projects .stack { margin:16px 0 22px; font-size:12px; line-height:1.7 }
+.projects details { margin-top:auto; border-top:1px solid var(--line) }
+.projects summary { padding:15px 0; gap:10px }
+.projects details[open] svg { transform:rotate(45deg) }
+.projects dt { margin-top:12px; font-weight:700; color:var(--fg) }
+.projects a { display:inline-flex; align-items:center; gap:6px; margin:14px 18px 0 0; color:var(--blue) }
+.steps li { position:relative; display:flex; align-items:baseline; gap:24px; padding-bottom:28px }
+.steps li:not(:last-child)::before { content:''; position:absolute; left:8px; top:34px; bottom:0; width:1px; background:var(--line) }
+.steps h3 { font-size:clamp(19px,1.6vw,25px); margin-bottom:6px; letter-spacing:-.025em }
+.signature { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-block:32px; border-top:1px solid var(--line) }
+.signature span { text-transform:uppercase; font-size:12px }
+#workshop dialog .skill-list { flex-wrap:wrap }
+#workshop dialog .block-section { padding-block:32px }
+#workshop dialog .projects { gap:20px }
+#workshop dialog .art strong { font-size:clamp(22px,2vw,28px) }
+@media(max-width:1000px) {
+  .skill-list { align-items:start; flex-direction:column; padding-left:0 }
+  .skill-list h3 { flex:auto }
+  .skill-list ul { gap:18px 24px }
+  .projects { grid-template-columns:1fr }
+  .art strong { font-size:6.5vw }
+}
+@media(max-width:640px) {
+  .pillar summary { gap:10px; font-size:18px; flex-wrap:wrap }
+  .pillar small { font-size:12px }
+  .skill-list ul { gap:16px 20px }
+  .skill-list li { font-size:14px }
+  .block-section h2 { font-size:clamp(29px,8vw,36px) }
+  .filters { gap:14px; font-size:14px }
+  .steps li { gap:16px }
+  #workshop .bay-controls { gap:6px }
+  #workshop .bay-controls button { font-size:12px; padding:6px; gap:6px }
+  .signature span { font-size:11px; letter-spacing:.02em }
+}

@@ -55,9 +55,12 @@ export function Workshop({ lang, light }: { lang: Language, light: boolean }) {
       if (!entry.isIntersecting) return
       observer.disconnect()
       if (navigator.hardwareConcurrency <= 2) return fallback()
+      const canvas = document.createElement('canvas')
+      const context = canvas.getContext('webgl2', { antialias: true, alpha: false })
+      if (!context) return fallback()
       import('./scene').then(({ createScene }) => {
         if (!alive) return
-        crane.current = createScene(container, lang, light, select, fallback)
+        crane.current = createScene(container, canvas, context, lang, light, select, fallback)
         setMode('ready')
       }).catch(fallback)
     }, { rootMargin: '50px' })

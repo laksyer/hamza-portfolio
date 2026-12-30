@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "skills:icons": "node scripts/generate-skill-logos.mjs",
+    "prebuild": "npm run skills:icons"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",

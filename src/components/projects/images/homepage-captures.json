@@ -1,0 +1,50 @@
+{
+  "method": "Live Microsoft Edge viewport screenshots, DPR 1, encoded as WebP at quality 0.94 without resizing, cropping or content edits.",
+  "captures": [
+    {
+      "id": "tiranstyle",
+      "url": "https://tiranstyle.net/",
+      "capturedAt": "2026-12-29T17:17:14.424Z",
+      "file": "tiranstyle-home.webp",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "cccb7a670e51d6fe275473bcb503aa952d748e4fd0d593ee7e71018fc22fac38"
+    },
+    {
+      "id": "s4u",
+      "url": "https://s4u.ma/",
+      "capturedAt": "2026-12-29T17:20:13.706Z",
+      "file": "s4u-home.webp",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "866ac56f9100693cafa8dcab0d0cde3e367c10c1be61f2d6402f287c07960eac"
+    },
+    {
+      "id": "tekafrika",
+      "url": "https://tekafrika.tv/",
+      "capturedAt": "2026-12-29T17:17:15.369Z",
+      "file": "tekafrika-home.webp",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "244a30be90041e5d3911e36d15cfa072532e318a9b48fd238402667b7ae3f1aa"
+    },
+    {
+      "id": "passevent",
+      "url": "https://passevent.ma/",
+      "capturedAt": "2026-12-29T17:17:14.410Z",
+      "file": "passevent-home.webp",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "aed7abd6f25b7e059aa4bdd6645b3149793be40ed4089769c1f8fe5bef03428d"
+    },
+    {
+      "id": "une",
+      "url": "https://une.ma/",
+      "capturedAt": "2026-12-29T17:17:16.366Z",
+      "file": "une-home.webp",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "d9959e3504e99982d34bd9e5759e1d89a8f1fc13da01f3e51ec254c8656563ff"
+    }
+  ]
+}

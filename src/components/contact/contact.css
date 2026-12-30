@@ -1,0 +1,126 @@
+.contact-section {
+  --hc-ink: var(--fg);
+  --hc-blue: var(--blue);
+  --hc-muted: var(--soft);
+  --hc-line: color-mix(in srgb, var(--soft) 58%, var(--bg));
+  --hc-input: color-mix(in srgb, var(--bg) 94%, var(--fg));
+  --hc-error: #ffb1b1;
+  --hc-btn: var(--bg);
+}
+:root[data-theme=light] .contact-section { --hc-error: #a52424 }
+.hlc { color: var(--hc-ink); text-align: start }
+.hlc-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 6vw, 90px);
+  align-items: start;
+}
+:is(#contact, .contact-section) .hlc-kicker {
+  display: flex; align-items: center; gap: 13px;
+  margin: 0; color: var(--hc-blue);
+  font: 500 11px/1.5 Inter, sans-serif;
+  letter-spacing: .18em; text-transform: uppercase;
+}
+.hlc-kicker::before { content: ''; width: 30px; height: 1px; background: currentColor; flex: none }
+:is(#contact, .contact-section) .hlc-intro h2 {
+  font: 700 clamp(48px, 5.1vw, 78px)/1.08 Inter, sans-serif;
+  color: var(--hc-ink); margin: 25px 0 26px;
+  letter-spacing: -.055em; text-wrap: initial;
+}
+.hlc-intro h2::after { content: none }
+.hlc-intro em {
+  display: block; margin-top: 3px;
+  font: italic 400 1.04em/1.15 Georgia, serif;
+  color: var(--hc-blue); letter-spacing: -.045em;
+}
+:is(#contact, .contact-section) .hlc-description {
+  font-size: clamp(16px, 1.3vw, 19px); line-height: 1.75;
+  max-width: 39ch; color: var(--hc-muted); margin: 0;
+}
+:is(#contact, .contact-section) .hlc-intro .socials {
+  margin: 32px 0 42px; gap: 18px 26px; line-height: 1.5;
+}
+.hlc-intro .email-contact { flex-basis: 100%; padding-top: 4px }
+.hlc-intro .email-contact a { font-size: clamp(13px, 1.2vw, 16px); overflow-wrap: anywhere }
+.hlc-intro .email-contact [role=status] { right: auto; left: 0; margin: 4px 0 0; font-size: 12px }
+:is(#contact, .contact-section) .hlc-intro a:hover { color: var(--hc-blue) }
+.hlc-extra { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px }
+.hlc-extra > a { font-size: 13px; font-weight: 650; align-items: center; min-height: 44px }
+.hlc-extra .cv { border-radius: 100px; min-height: 44px }
+.hlc-extra > a > svg { width: 16px; height: 16px; flex: none }
+
+.hlc-form { margin: 0; min-width: 0 }
+:is(#contact, .contact-section) .hlc-hint {
+  color: var(--hc-muted); font-size: 12px; line-height: 1.5; margin: 0 0 22px;
+}
+.hlc-form fieldset {
+  padding: 0; margin: 0; border: 0; min-width: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 20px;
+}
+.hlc-objet, .hlc-message { grid-column: 1 / -1 }
+.hlc-field label {
+  color: var(--hc-ink); display: block; font-weight: 600;
+  font-size: 14px; line-height: 1.4; margin-bottom: 9px;
+}
+.hlc-field label span { font-size: 12px; font-weight: 400; color: var(--hc-muted) }
+.hlc-field label .hlc-required { color: var(--hc-blue) }
+.hlc-field input, .hlc-field textarea {
+  display: block; inline-size: 100%; min-width: 0;
+  border: 1px solid var(--hc-line); border-radius: 9px;
+  background: var(--hc-input); color: var(--hc-ink);
+  font: inherit; font-size: 16px; line-height: 1.5;
+  padding: 12px 14px; transition: border-color .18s, background .18s;
+}
+.hlc-field textarea { min-height: 140px; resize: vertical }
+.hlc-field textarea::placeholder { color: var(--hc-muted); opacity: 1 }
+.hlc-field :is(input, textarea):focus { border-color: var(--hc-blue) }
+.hlc-field [aria-invalid=true] { border-color: var(--hc-error) }
+.hlc-invalid { color: var(--hc-error); font-size: 13px; line-height: 1.5; display: block; margin-top: 6px }
+.hlc-form fieldset:disabled { opacity: .7 }
+.hlc-actions { display: flex; align-items: center; gap: 18px; margin-top: 24px }
+.hlc-actions button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 15px;
+  padding: 15px 24px; flex: none; min-height: 52px; border-radius: 100px;
+  background: var(--hc-blue); color: var(--hc-btn);
+  font: 700 14px/1.4 Inter, sans-serif; transition: transform .2s, box-shadow .2s;
+}
+.hlc-actions button svg { flex: none; transition: transform .2s }
+.hlc-actions button:disabled { cursor: wait; opacity: .76 }
+.hlc-actions small { color: var(--hc-muted); font-size: 12px; line-height: 1.6; max-width: 36ch }
+:is(#contact, .contact-section) .hlc-response {
+  margin: 14px 0 0; min-height: 3em; max-width: none;
+  line-height: 1.5; color: var(--hc-error); font-size: 14px;
+}
+:is(#contact, .contact-section) .hlc-response:is([data-result=sent], [data-result=sending]) { color: var(--hc-blue) }
+.hlc :focus-visible { outline: 2px solid var(--hc-blue); outline-offset: 4px }
+#workshop :is(#contact, .contact-section) .hlc-inner { grid-template-columns: minmax(0, 1fr); gap: 36px }
+#workshop :is(#contact, .contact-section) .hlc-description { max-width: 55ch }
+#workshop :is(#contact, .contact-section) .hlc-response { margin: 14px 0 0; font-size: 14px }
+#workshop .contact-section .email-contact [role=status] { margin: 4px 0 0; font-size: 12px }
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .hlc-actions button:enabled:hover { transform: translateY(-2px); box-shadow: 0 5px 24px var(--glow) }
+  .hlc-actions button:enabled:hover svg { transform: translate(2px, -2px) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hlc-response > span { display: block; animation: hlc-response-in .22s ease-out }
+}
+@keyframes hlc-response-in {
+  from { opacity: 0; transform: translateY(4px) }
+  to { opacity: 1; transform: none }
+}
+@media (max-width:1000px) {
+  .hlc-inner { grid-template-columns: minmax(0, 1fr); gap: 42px }
+  :is(#contact, .contact-section) .hlc-intro h2 { font-size: clamp(46px, 7vw, 68px) }
+  :is(#contact, .contact-section) .hlc-description { max-width: 55ch }
+  :is(#contact, .contact-section) .hlc-intro .socials { margin-bottom: 36px }
+}
+@media (max-width:570px) {
+  .hlc-form fieldset { grid-template-columns: minmax(0, 1fr); gap: 18px }
+  .hlc-actions { flex-direction: column; align-items: stretch; gap: 14px }
+  .hlc-actions small { max-width: none }
+  .hlc-field label { margin-bottom: 7px }
+  .hlc-intro .email-contact { gap: 6px }
+  .hlc-intro .email-contact a { font-size: 13px; gap: 6px }
+  .hlc-intro .email-contact button { width: 36px; height: 36px }
+}
