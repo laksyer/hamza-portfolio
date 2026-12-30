@@ -43,3 +43,4 @@ coverage/
 
 # Original CV contains a private phone number; publish only the redacted copy.
 /public/Hamza-Laksyer-CV.pdf
+/.private/

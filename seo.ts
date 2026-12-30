@@ -48,9 +48,8 @@ export function portfolioSeo(site?: string): Plugin {
       const title = escapeHtml(profile.name + ' | ' + t.title)
       const description = escapeHtml(t.description)
       const url = origin + paths[lang]
-      // Use the same Vite-resolved asset in the preload and social previews.
-      const portrait = html.match(/<link rel="preload" as="image" href="([^"]+)"/)?.[1]
-      const photo = origin + (portrait ?? '/hamza-laksyer.jpg')
+      // Social crawlers need a stable public URL, not the source asset's Vite path.
+      const photo = origin + '/hamza-laksyer.jpg'
       const schema = {
         '@context': 'https://schema.org', '@type': 'ProfilePage', inLanguage: lang, url,
         mainEntity: {
