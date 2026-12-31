@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowLeft, ArrowRight, ClipboardList, MailCheck, ScanLine, Printer, ZoomIn, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ClipboardList, MailCheck, ScanLine, Printer, ZoomIn } from 'lucide-react'
+import { ScreenshotLightbox } from './ScreenshotLightbox'
 import type { Language } from '../../data/projects'
 import { caseStrings } from '../../i18n/projectCaseStudies'
 import formImage from './images/passevent-gddays-formulaire.png'
@@ -17,17 +18,7 @@ export function PassEventCase({ lang }: { lang: Language }) {
   const reduced = useReducedMotion()
   const [active, setActive] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
-  const enlarge = useRef<HTMLButtonElement>(null)
-  const close = useRef<HTMLButtonElement>(null)
   const stepButtons = useRef<Array<HTMLButtonElement | null>>([])
-  useEffect(() => {
-    if (lightbox === null) return
-    const restore = document.activeElement instanceof HTMLElement ? document.activeElement : enlarge.current
-    close.current?.focus()
-    return () => {
-      restore?.focus({ preventScroll: true })
-    }
-  }, [lightbox])
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number
@@ -85,7 +76,7 @@ export function PassEventCase({ lang }: { lang: Language }) {
         <motion.figure key={active} className="passevent-proof-image"
           initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: reduced ? 1 : 0 }} transition={{ duration: reduced ? 0 : .2 }}>
-          <button ref={enlarge} type="button" onClick={() => setLightbox(active)} aria-label={`${t.passCaseOpen} — ${t.passCaseSteps[active]}`}>
+          <button type="button" onClick={() => setLightbox(active)} aria-label={`${t.passCaseOpen} — ${t.passCaseSteps[active]}`}>
             <img src={images[active]} alt={`${t.passCaseSteps[active]} — ${t.passCaseCaptions[active]}`}
               loading={active === 0 ? 'eager' : 'lazy'} decoding="async"/>
             <span className="passevent-zoom"><ZoomIn size={17} aria-hidden/>{t.passCaseOpen}</span>
@@ -94,22 +85,9 @@ export function PassEventCase({ lang }: { lang: Language }) {
         </motion.figure>
       </AnimatePresence>
     </div>
-    <AnimatePresence>
-      {lightbox !== null && <motion.div className="passevent-lightbox" role="dialog" aria-modal="true"
-        aria-label={`${t.passCaseSteps[lightbox]} — ${t.passCaseCapture}`} tabIndex={-1}
-        initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        transition={{ duration: reduced ? 0 : .16 }}
-        onKeyDown={event => {
-          if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setLightbox(null) }
-          if (event.key === 'Tab') { event.preventDefault(); event.stopPropagation(); close.current?.focus() }
-        }} onClick={event => { if (event.target === event.currentTarget) setLightbox(null) }}>
-        <button ref={close} type="button" className="passevent-lightbox-close" aria-label={t.passCaseClose}
-          onClick={() => setLightbox(null)}><X size={22} aria-hidden/></button>
-        <figure>
-          <img src={images[lightbox]} alt={`${t.passCaseSteps[lightbox]} — ${t.passCaseCaptions[lightbox]}`}/>
-          <figcaption>{t.passCaseCaptions[lightbox]}{lightbox === 3 ? ` ${t.passCasePrivacy}` : ''}</figcaption>
-        </figure>
-      </motion.div>}
-    </AnimatePresence>
+    {lightbox !== null && <ScreenshotLightbox src={images[lightbox]}
+      alt={`${t.passCaseSteps[lightbox]} — ${t.passCaseCaptions[lightbox]}`}
+      caption={t.passCaseCaptions[lightbox] + (lightbox === 3 ? ` ${t.passCasePrivacy}` : '')}
+      closeLabel={t.passCaseClose} onDismiss={() => setLightbox(null)}/>}
   </div>
 }

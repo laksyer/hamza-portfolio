@@ -81,7 +81,9 @@
 .passevent-zoom { display: flex; justify-content: center; align-items: center; gap: .45rem; padding: .7rem; color: var(--hp-blue); font-size: .75rem; }
 .passevent-proof-image figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; padding-top: .7rem; color: var(--hp-copy); font-size: .78rem; line-height: 1.6; }
 .passevent-proof-image figcaption > span:first-child { color: var(--hp-blue); font-size: .67rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
-.passevent-lightbox { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: clamp(12px,3vw,40px); background: rgb(5 9 14 / .92); color: #f2f5f7; overscroll-behavior: contain; }
+.passevent-lightbox { position: fixed; inset: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; place-items: center; padding: clamp(12px,3vw,40px); background: #05090e; color: #f2f5f7; overflow: auto; overscroll-behavior: contain; }
+.passevent-lightbox[open] { display: grid; }
+.passevent-lightbox::backdrop { background: rgb(5 9 14 / .92); }
 .passevent-lightbox > figure { display: grid; justify-items: center; gap: .8rem; width: 100%; height: 100%; margin: 0; }
 .passevent-lightbox img { display: block; width: 100%; height: min(82vh,100%); object-fit: contain; }
 .passevent-lightbox figcaption { width: min(100%,80ch); color: #e0e7ed; font-size: .82rem; line-height: 1.6; text-align: center; }
@@ -191,6 +193,8 @@
   .hlp .case-demo-controls button:not(:disabled):hover, .case-gallery summary:hover, .hlp .case-reset:hover { color: var(--hp-blue); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .passevent-lightbox[open] { animation: capture-in .16s ease-out; }
+  @keyframes capture-in { from { opacity: 0; } to { opacity: 1; } }
   .case-step-symbol { transition: background .2s, color .2s, box-shadow .2s; }
   .case-demo[data-playing="true"] .case-demo-steps li[data-passed="true"] .case-connector path {
     stroke-dasharray: 5 5; animation: case-flow 1s linear infinite;
